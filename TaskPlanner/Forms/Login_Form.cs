@@ -18,22 +18,7 @@ namespace StudentPortal.Forms
         public Login_Form() //Database database
         {
             InitializeComponent();
-            // 1. The 'using var' guarantees conn.Dispose() and conn.Close() are called automatically
-            //using var conn = new NpgsqlConnection("Host=localhost; Port=5432; Database=TaskPlanner; Username=postgres; Password=admin;");
-            //conn.Open();
-
-            //// 2. You MUST pass the connection to the command!
-            //using var cmd = new NpgsqlCommand("SELECT * FROM Login_User", conn);
-
-            //// 3. Using var guarantees the DataReader is closed when finished
-            //using var dr = cmd.ExecuteReader();
-
-            //if (dr.HasRows)
-            //{
-            //    DataTable dt = new DataTable();
-            //    dt.Load(dr); // Excellent choice here. Very fast.
-            //    dataGridView1.DataSource = dt;
-            //}
+          
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
@@ -55,10 +40,10 @@ namespace StudentPortal.Forms
 
         private void button1_Click(object sender, EventArgs e)
         {
-            string Username = userTextbox.Text;
+            string EmailAddress = EmailTextbox.Text;
             string password = PassTextbox.Text;
 
-            if (string.IsNullOrEmpty(Username) && string.IsNullOrEmpty(password))
+            if (string.IsNullOrEmpty(EmailAddress) && string.IsNullOrEmpty(password))
             {
                 MessageBox.Show("Fill Both the Fields !!", "Failure", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -70,11 +55,11 @@ namespace StudentPortal.Forms
                 {
                     conn.Open();
 
-                    string query = "SELECT * FROM Login_User WHERE Username = @username and password = @password";
+                    string query = "SELECT * FROM SignUp_Student WHERE emailaddress = @emailaddress and password = @password";
 
                     using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                     {
-                        cmd.Parameters.AddWithValue("username", Username);
+                        cmd.Parameters.AddWithValue("emailaddress", EmailAddress);
                         cmd.Parameters.AddWithValue("password", password);
 
 
@@ -98,11 +83,6 @@ namespace StudentPortal.Forms
             }
         }
 
-        private void Login_Form_Leave(object sender, EventArgs e)
-        {
-           
-        }
-
         private void PassTextbox_Leave(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(PassTextbox.Text))
@@ -118,15 +98,21 @@ namespace StudentPortal.Forms
 
         private void userTextbox_Leave(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(userTextbox.Text))
+            if (string.IsNullOrEmpty(EmailTextbox.Text))
             {
-                userTextbox.Focus();
-                errorProvider1.SetError(userTextbox, "Please fill this field");
+                EmailTextbox.Focus();
+                errorProvider1.SetError(EmailTextbox, "Please fill this field");
             }
             else
             {
                 errorProvider1.Clear();
             }
+        }
+
+        private void SignUp_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            StudentSignUp_Form signup = new StudentSignUp_Form();
+            signup.Show();
         }
     }
 

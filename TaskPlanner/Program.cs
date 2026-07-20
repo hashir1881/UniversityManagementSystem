@@ -16,8 +16,8 @@ namespace StudentPortal
             Application.SetCompatibleTextRenderingDefault(false);
 
             // 3. Aapka login form launch karta hai.
-            //Application.Run(new Forms.Login_Form());
-            Application.Run(new Forms.User_Data());
+            Application.Run(new Forms.Login_Form());
+            //Application.Run(new Forms.User_Data());
         }
     }
 }

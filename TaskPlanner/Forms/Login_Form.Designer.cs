@@ -32,11 +32,12 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Login_Form));
             label1 = new Label();
             groupBox1 = new GroupBox();
-            linkLabel1 = new LinkLabel();
+            linkLabel2 = new LinkLabel();
+            SignUp = new LinkLabel();
             button1 = new Button();
             checkBox1 = new CheckBox();
             PassTextbox = new TextBox();
-            userTextbox = new TextBox();
+            EmailTextbox = new TextBox();
             label4 = new Label();
             label3 = new Label();
             label2 = new Label();
@@ -45,7 +46,6 @@
             pictureBox2 = new PictureBox();
             errorProvider1 = new ErrorProvider(components);
             errorProvider2 = new ErrorProvider(components);
-            linkLabel2 = new LinkLabel();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -67,11 +67,11 @@
             // groupBox1
             // 
             groupBox1.Controls.Add(linkLabel2);
-            groupBox1.Controls.Add(linkLabel1);
+            groupBox1.Controls.Add(SignUp);
             groupBox1.Controls.Add(button1);
             groupBox1.Controls.Add(checkBox1);
             groupBox1.Controls.Add(PassTextbox);
-            groupBox1.Controls.Add(userTextbox);
+            groupBox1.Controls.Add(EmailTextbox);
             groupBox1.Controls.Add(label4);
             groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(label2);
@@ -82,19 +82,34 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Sign In";
             // 
-            // linkLabel1
+            // linkLabel2
             // 
-            linkLabel1.ActiveLinkColor = Color.Maroon;
-            linkLabel1.AutoSize = true;
-            linkLabel1.BackColor = SystemColors.ActiveCaption;
-            linkLabel1.DisabledLinkColor = Color.Gray;
-            linkLabel1.LinkColor = Color.DarkSlateGray;
-            linkLabel1.Location = new Point(364, 253);
-            linkLabel1.Name = "linkLabel1";
-            linkLabel1.Size = new Size(51, 15);
-            linkLabel1.TabIndex = 5;
-            linkLabel1.TabStop = true;
-            linkLabel1.Text = "Sign Up ";
+            linkLabel2.ActiveLinkColor = Color.Maroon;
+            linkLabel2.AutoSize = true;
+            linkLabel2.BackColor = SystemColors.ActiveCaption;
+            linkLabel2.DisabledLinkColor = Color.Gray;
+            linkLabel2.LinkColor = Color.DarkSlateGray;
+            linkLabel2.Location = new Point(339, 156);
+            linkLabel2.Name = "linkLabel2";
+            linkLabel2.Size = new Size(95, 15);
+            linkLabel2.TabIndex = 5;
+            linkLabel2.TabStop = true;
+            linkLabel2.Text = "Forgot Password";
+            // 
+            // SignUp
+            // 
+            SignUp.ActiveLinkColor = Color.Maroon;
+            SignUp.AutoSize = true;
+            SignUp.BackColor = SystemColors.ActiveCaption;
+            SignUp.DisabledLinkColor = Color.Gray;
+            SignUp.LinkColor = Color.DarkSlateGray;
+            SignUp.Location = new Point(364, 253);
+            SignUp.Name = "SignUp";
+            SignUp.Size = new Size(51, 15);
+            SignUp.TabIndex = 5;
+            SignUp.TabStop = true;
+            SignUp.Text = "Sign Up ";
+            SignUp.LinkClicked += SignUp_LinkClicked;
             // 
             // button1
             // 
@@ -113,7 +128,7 @@
             // 
             checkBox1.AutoSize = true;
             checkBox1.ForeColor = Color.Honeydew;
-            checkBox1.Location = new Point(409, 131);
+            checkBox1.Location = new Point(398, 131);
             checkBox1.Name = "checkBox1";
             checkBox1.Size = new Size(15, 14);
             checkBox1.TabIndex = 2;
@@ -123,20 +138,19 @@
             // 
             // PassTextbox
             // 
-            PassTextbox.Location = new Point(144, 126);
+            PassTextbox.Location = new Point(133, 126);
             PassTextbox.Name = "PassTextbox";
             PassTextbox.Size = new Size(256, 23);
             PassTextbox.TabIndex = 1;
             PassTextbox.UseSystemPasswordChar = true;
-            PassTextbox.Leave += PassTextbox_Leave;
             // 
-            // userTextbox
+            // EmailTextbox
             // 
-            userTextbox.Location = new Point(145, 74);
-            userTextbox.Name = "userTextbox";
-            userTextbox.Size = new Size(257, 23);
-            userTextbox.TabIndex = 0;
-            userTextbox.Leave += userTextbox_Leave;
+            EmailTextbox.Location = new Point(144, 74);
+            EmailTextbox.Name = "EmailTextbox";
+            EmailTextbox.Size = new Size(269, 23);
+            EmailTextbox.TabIndex = 0;
+            EmailTextbox.Leave += userTextbox_Leave;
             // 
             // label4
             // 
@@ -154,7 +168,7 @@
             label3.AutoSize = true;
             label3.Font = new Font("Times New Roman", 12F);
             label3.ForeColor = Color.Honeydew;
-            label3.Location = new Point(27, 130);
+            label3.Location = new Point(16, 130);
             label3.Name = "label3";
             label3.Size = new Size(94, 19);
             label3.TabIndex = 0;
@@ -165,11 +179,11 @@
             label2.AutoSize = true;
             label2.Font = new Font("Times New Roman", 12F);
             label2.ForeColor = Color.Honeydew;
-            label2.Location = new Point(28, 77);
+            label2.Location = new Point(13, 77);
             label2.Name = "label2";
-            label2.Size = new Size(99, 19);
+            label2.Size = new Size(129, 19);
             label2.TabIndex = 0;
-            label2.Text = "STUDENT ID";
+            label2.Text = "EMAIL ADDRESS";
             // 
             // imageList1
             // 
@@ -205,20 +219,6 @@
             // 
             errorProvider2.ContainerControl = this;
             // 
-            // linkLabel2
-            // 
-            linkLabel2.ActiveLinkColor = Color.Maroon;
-            linkLabel2.AutoSize = true;
-            linkLabel2.BackColor = SystemColors.ActiveCaption;
-            linkLabel2.DisabledLinkColor = Color.Gray;
-            linkLabel2.LinkColor = Color.DarkSlateGray;
-            linkLabel2.Location = new Point(316, 160);
-            linkLabel2.Name = "linkLabel2";
-            linkLabel2.Size = new Size(95, 15);
-            linkLabel2.TabIndex = 5;
-            linkLabel2.TabStop = true;
-            linkLabel2.Text = "Forgot Password";
-            // 
             // Login_Form
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -231,7 +231,6 @@
             Controls.Add(label1);
             Name = "Login_Form";
             Text = "Login_Form";
-            Leave += Login_Form_Leave;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
@@ -248,11 +247,11 @@
         private GroupBox groupBox1;
         private CheckBox checkBox1;
         private TextBox PassTextbox;
-        private TextBox userTextbox;
+        private TextBox EmailTextbox;
         private Label label3;
         private Label label2;
         private Button button1;
-        private LinkLabel linkLabel1;
+        private LinkLabel SignUp;
         private Label label4;
         private ImageList imageList1;
         private PictureBox pictureBox1;
