@@ -1,4 +1,5 @@
 ﻿using Npgsql;
+using StudentPortal.Data;
 using StudentPortal.Models;
 using System;
 using System.Collections.Generic;
@@ -13,7 +14,7 @@ namespace StudentPortal.Helpers
         {
             List<Program_Model> list = new List<Program_Model>();
 
-            using (NpgsqlConnection conn = new NpgsqlConnection())
+            using (NpgsqlConnection conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
 

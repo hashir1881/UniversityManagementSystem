@@ -2,6 +2,7 @@
 using Npgsql.Internal;
 using StudentPortal.Data;
 using StudentPortal.Helpers;
+using StudentPortal.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,10 +24,32 @@ namespace StudentPortal.Forms
 
         private void StudentForm_Load(object sender, EventArgs e)
         {
-            //IdTextbox.Text = "Auto-Generated";
-            //IdTextbox.ReadOnly = true;
+            LoadDepartmentDropdown();
+
+
         }
 
+
+        private void LoadDepartmentDropdown()
+        {
+
+            try
+            {
+                DepartTextbox.DisplayMember = "DepartmentName";
+                DepartTextbox.ValueMember = "DepartmentId";
+                DepartTextbox.DataSource = GetDepartment.GetAllDepartments();
+
+
+                DepartTextbox.SelectedIndex = -1;
+
+                ProgramTextbox.DataSource = null;
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading Departments: " + ex.Message);
+            }
+        }
 
         private void ClearFields()
         {
@@ -35,11 +58,13 @@ namespace StudentPortal.Forms
             EmailTextbox.Clear();
             GenderTextbox.SelectedIndex = -1;
             ProgramTextbox.SelectedIndex = -1;
+            ProgramTextbox.DataSource = null;
             DepartTextbox.SelectedIndex = -1;
             PassTextbox.Clear();
             dateTimePicker1.Value = DateTime.Today;
             ConfirmTextbox.Clear();
         }
+
 
         private void SubmitBtn_Click(object sender, EventArgs e)
         {
@@ -48,20 +73,35 @@ namespace StudentPortal.Forms
             string Gender = GenderTextbox.Text;
             string Phone_num = PhoneTextbox.Text;
             string Email = EmailTextbox.Text;
-            string Program = ProgramTextbox.Text;
-            string Department = DepartTextbox.Text;
+            //string Program = ProgramTextbox.Text;
+            //string Department = DepartTextbox.Text;
             string password = PassTextbox.Text;
 
 
             if (string.IsNullOrEmpty(studentName) ||
                 string.IsNullOrEmpty(Phone_num) ||
                 string.IsNullOrEmpty(Email) ||
-                string.IsNullOrEmpty(Program) ||
+                string.IsNullOrEmpty(Gender) ||
                 string.IsNullOrEmpty(password))
             {
                 MessageBox.Show("Please Fill All the Fields");
                 return;
             }
+
+
+            if (DepartTextbox.SelectedValue == null)
+            {
+                MessageBox.Show("Please Select a Department"); return;
+            }
+
+            if (ProgramTextbox.SelectedValue == null)
+            {
+                MessageBox.Show("Please Select a Program"); return;
+            }
+
+
+            int selectedDeptId = Convert.ToInt32(DepartTextbox.SelectedValue);
+            int selectedProgramId = Convert.ToInt32(ProgramTextbox.SelectedValue);
 
             if (!GetValidDOB.IsDOBValid(dateTimePicker1.Value.Date))
             {
@@ -69,13 +109,14 @@ namespace StudentPortal.Forms
             }
             try
             {
-                int FormNumber = GetInsertStudent.InsertStudent(studentName, DOB, Gender, Phone_num,
-                                                       Email, Program, password);
+                int FormNumber = GetInsertStudent.InsertStudent(studentName, DOB, Gender, Phone_num, selectedDeptId, selectedProgramId,
+                                                       Email, password);
 
                 MessageBox.Show($"Sign Up Successful! Your Roll Number is: {FormNumber}", "Assigned RollNumber", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
 
                 ClearFields();
+                VerifiedStudentData.ClearVerifiedForm();
                 //LoadNextStudentId();
             }
             catch (PostgresException pgEx) when (pgEx.SqlState == "23505")
@@ -136,8 +177,14 @@ namespace StudentPortal.Forms
 
         private void ConfirmPass_CheckedChanged(object sender, EventArgs e)
         {
-            bool check = ConfirmPass.Checked;
+            if (PassTextbox.Text != ConfirmTextbox.Text)
+            {
+                MessageBox.Show("Passwords do not match.");
+                return;
+            }
 
+
+            bool check = ConfirmPass.Checked;
             switch (check)
             {
                 case true:
@@ -151,9 +198,75 @@ namespace StudentPortal.Forms
             }
         }
 
-        private void GenderTextbox_SelectedIndexChanged(object sender, EventArgs e)
-        {
 
+
+        private void DepartTextbox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (DepartTextbox.SelectedValue == null) return;
+
+            if (!(DepartTextbox.SelectedValue is int deptId))
+                return;
+
+            int selectedDeprt = Convert.ToInt32(DepartTextbox.SelectedValue);
+
+            try
+            {
+                ProgramTextbox.DataSource = GetProgramsByDepartment.ProgramsByDepartment(selectedDeprt);
+                ProgramTextbox.DisplayMember = "ProgramName";
+                ProgramTextbox.ValueMember = "ProgramId";
+                ProgramTextbox.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                {
+                    MessageBox.Show("Error Loading Program" + ex.Message);
+                }
+            }
+        }
+
+        private void StudentSignUp_Form_Load(object sender, EventArgs e)
+        {
+            LoadDepartmentDropdown();
+            if (VerifiedStudentData.IsVerified)
+            {
+                PreFillFromVerifiedData();
+            }
+        }
+
+        private void PreFillFromVerifiedData()
+        {
+            NameTextbox.Text = VerifiedStudentData.StudentName;
+            GenderTextbox.Text = VerifiedStudentData.Gender;
+            dateTimePicker1.Value = VerifiedStudentData.DateOfBirth;
+            PhoneTextbox.Text = VerifiedStudentData.PhoneNumber;
+            EmailTextbox.Text = VerifiedStudentData.Email;
+
+
+            NameTextbox.ReadOnly = true;
+            GenderTextbox.Enabled = false;
+            dateTimePicker1.Enabled = false;
+            PhoneTextbox.ReadOnly = true;
+            EmailTextbox.ReadOnly = true;
+
+
+        
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            Login_Form login = new Login_Form();
+            login.Show();
+            StudentSignUp_Form form = new StudentSignUp_Form();
+            form.Hide();
+        }
+
+        private void linkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            OtherUniversityVerification form = new OtherUniversityVerification();
+            form.Show();
+
+            StudentSignUp_Form form2 = new StudentSignUp_Form();
+            form2.Hide();
         }
     }
 }

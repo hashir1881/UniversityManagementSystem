@@ -13,7 +13,7 @@ namespace StudentPortal.Helpers
             using (NpgsqlConnection conn = DatabaseHelper.GetConnection())
             {
                 conn.Open();
-                string query = "SELECT COUNT(*) FROM SignUp_Student WHERE EmailAddress= @email";
+                string query = "SELECT COUNT(*) FROM SignUp_Student WHERE Email_Address= @email";
 
                 using (NpgsqlCommand cmd = new NpgsqlCommand(query, conn))
                 {

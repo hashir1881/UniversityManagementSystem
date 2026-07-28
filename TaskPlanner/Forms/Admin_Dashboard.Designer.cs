@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             label1 = new Label();
-            panel1 = new Panel();
-            dataGridView1 = new DataGridView();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewButtonColumn();
-            panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            panelRight = new Panel();
+            button4 = new Button();
+            CrudBtn = new Button();
+            StudentBtn = new Button();
+            panelLeft = new Panel();
+            panelRight.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -42,61 +42,84 @@
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 16F, FontStyle.Bold | FontStyle.Italic);
             label1.ForeColor = SystemColors.ButtonFace;
-            label1.Location = new Point(591, 14);
+            label1.Location = new Point(828, 0);
             label1.Name = "label1";
-            label1.Size = new Size(180, 25);
+            label1.Size = new Size(231, 25);
             label1.TabIndex = 0;
-            label1.Text = "Admin Dashboard";
+            label1.Text = "ADMIN DASHBOARD";
             // 
-            // panel1
+            // panelRight
             // 
-            panel1.Controls.Add(dataGridView1);
-            panel1.Controls.Add(label1);
-            panel1.Location = new Point(12, 24);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(1441, 778);
-            panel1.TabIndex = 1;
+            panelRight.BackColor = SystemColors.GradientActiveCaption;
+            panelRight.Controls.Add(button4);
+            panelRight.Controls.Add(CrudBtn);
+            panelRight.Controls.Add(StudentBtn);
+            panelRight.Location = new Point(4, 28);
+            panelRight.Name = "panelRight";
+            panelRight.Size = new Size(142, 549);
+            panelRight.TabIndex = 3;
             // 
-            // dataGridView1
+            // button4
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2 });
-            dataGridView1.Location = new Point(129, 122);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(690, 364);
-            dataGridView1.TabIndex = 1;
+            button4.Location = new Point(12, 508);
+            button4.Name = "button4";
+            button4.Size = new Size(84, 23);
+            button4.TabIndex = 1;
+            button4.Text = "LOGOUT";
+            button4.UseVisualStyleBackColor = true;
             // 
-            // Column1
+            // CrudBtn
             // 
-            Column1.HeaderText = "Student Name";
-            Column1.Name = "Column1";
+            CrudBtn.Location = new Point(15, 234);
+            CrudBtn.Name = "CrudBtn";
+            CrudBtn.Size = new Size(105, 56);
+            CrudBtn.TabIndex = 1;
+            CrudBtn.Text = "Manage University Records";
+            CrudBtn.UseVisualStyleBackColor = true;
+            CrudBtn.Click += CrudBtn_Click;
             // 
-            // Column2
+            // StudentBtn
             // 
-            Column2.HeaderText = "Email";
-            Column2.Name = "Column2";
+            StudentBtn.Location = new Point(14, 173);
+            StudentBtn.Name = "StudentBtn";
+            StudentBtn.Size = new Size(108, 46);
+            StudentBtn.TabIndex = 1;
+            StudentBtn.Text = "Manage Student Records";
+            StudentBtn.UseVisualStyleBackColor = true;
+            StudentBtn.Click += StudentBtn_Click;
+            // 
+            // panelLeft
+            // 
+            panelLeft.Location = new Point(152, 28);
+            panelLeft.Name = "panelLeft";
+            panelLeft.Size = new Size(1616, 612);
+            panelLeft.TabIndex = 13;
+            panelLeft.Paint += panelLeft_Paint;
             // 
             // Admin_Dashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
-            ClientSize = new Size(1484, 814);
-            Controls.Add(panel1);
+            ClientSize = new Size(1804, 612);
+            Controls.Add(panelLeft);
+            Controls.Add(panelRight);
+            Controls.Add(label1);
             Name = "Admin_Dashboard";
             Text = "Admin_Dashboard";
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            Load += Admin_Dashboard_Load;
+            panelRight.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private Label label1;
-        private Panel panel1;
-        private DataGridView dataGridView1;
-        private DataGridViewTextBoxColumn Column1;
-        private DataGridViewButtonColumn Column2;
+        private Panel panelRight;
+        private Button button4;
+        private Button StudentBtn;
+        private Button CrudBtn;
+        public Panel panelLeft;
     }
 }

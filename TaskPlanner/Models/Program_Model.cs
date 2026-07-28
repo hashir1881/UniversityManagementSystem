@@ -9,5 +9,7 @@ namespace StudentPortal.Models
         public int ProgramId { get; set; }
         public string ProgramName { get; set; }
         public int departmentId { get; set; }
+
+        public string DepartmentName { get; set; }
     }
 }
